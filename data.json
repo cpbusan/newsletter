@@ -1,0 +1,76 @@
+{
+  "org": "부산뇌병변복지관",
+  "issues": [
+    {
+      "id": "2026-11",
+      "label": "2026년 11월",
+      "posts": [
+        {
+          "title": "[카카오같이가치] 특별한 명절 선물",
+          "team": "상담사례지원팀",
+          "date": "2026/11/30",
+          "type": "article",
+          "image": "",
+          "body": "예시 본문이에요. 글과 사진을 함께 담는 일반 기사형은 짧은 안내문 아래에 여러 장의 사진을 2열로 깔끔하게 묶어 보여 줄 수 있어요.",
+          "photos": [
+            { "src": "", "label": "사진 1", "caption": "선물 포장 준비 모습" },
+            { "src": "", "label": "사진 2", "caption": "참여자 전달 현장" },
+            { "src": "", "label": "사진 3", "caption": "응원 메시지 모음" }
+          ]
+        },
+        { "title": "장기근속활동지원사 시상", "team": "장애인활동지원센터", "date": "2026/11/30", "image": "", "body": "", "photos": [] },
+        { "title": "아빠의자격 종결평가회", "team": "사업기획팀", "date": "2026/11/28", "image": "", "body": "", "photos": [] },
+        { "title": "맛있는 만남, 함께하는 마무리 | 시민옹호사업 포트럭파티 및 종결평가회", "team": "권익옹호팀", "date": "2026/11/28", "image": "", "body": "", "photos": [] },
+        { "title": "컴퓨터디자인훈련반 작품전시회 숨바꼭질", "team": "직업지원팀", "date": "2026/11/27", "image": "", "body": "", "photos": [] },
+        { "title": "2026년 아동특수체육 종강", "team": "사업기획팀", "date": "2026/11/27", "image": "", "body": "", "photos": [] },
+        { "title": "장애청소년이 기록하는 장애 친화마을 이야기 '모두의 마을' 종강파티", "team": "권익옹호팀", "date": "2026/11/26", "image": "", "body": "", "photos": [] },
+        { "title": "찾아가는 북구, 이야기로 물들다", "team": "부설 주간보호센터", "date": "2026/11/25", "image": "", "body": "", "photos": [] },
+        {
+          "title": "AI 추억여행 | 평생교육 원데이클래스",
+          "team": "사업기획팀",
+          "date": "2026/11/20",
+          "type": "photo",
+          "image": "",
+          "body": "예시 포토스토리형이에요. 글은 한두 줄만 두고 사진 6장을 시원하게 나열하는 구성입니다.",
+          "photos": [
+            { "src": "", "label": "사진 1", "caption": "수업 시작 안내" },
+            { "src": "", "label": "사진 2", "caption": "옛 사진 골라보기" },
+            { "src": "", "label": "사진 3", "caption": "AI 이미지 생성 실습" },
+            { "src": "", "label": "사진 4", "caption": "완성작 함께 감상" },
+            { "src": "", "label": "사진 5", "caption": "소감 나누기" },
+            { "src": "", "label": "사진 6", "caption": "단체 기념 촬영" }
+          ]
+        },
+        { "title": "CCI 마실 2026년 장애인평생학습도시 운영 사업-미술프로그램", "team": "부설 CCI 마실 장애인주간보호센터", "date": "2026/11/11", "image": "", "body": "", "photos": [] },
+        { "title": "나만의 빼빼로 만들기", "team": "부설 주간보호센터", "date": "2026/11/10", "image": "", "body": "", "photos": [] },
+        { "title": "개인별 맞춤형 지원_박신자 선생님의 하모니카 수업 | 고령장애인 통합돌봄체계 구축 사업", "team": "상담사례지원팀", "date": "2026/11/09", "image": "", "body": "", "photos": [] },
+        { "title": "제7회 감동진연극제, 바이올렛플레이의 빛나는 무대!", "team": "직업지원팀", "date": "2026/11/08", "image": "", "body": "", "photos": [] },
+        { "title": "멘토링 하반기 문화체험", "team": "사업기획팀", "date": "2026/11/07", "image": "", "body": "", "photos": [] },
+        {
+          "title": "가을꽃 향기 가득한 황산공원 국화축제 나들이",
+          "team": "부설 CCI 마실 장애인주간보호센터",
+          "date": "2026/11/06",
+          "type": "photo",
+          "image": "",
+          "body": "예시 포토스토리형이에요. 야외 행사·나들이처럼 사진이 주인공인 기사에 잘 어울려요.",
+          "photos": [
+            { "src": "", "label": "사진 1", "caption": "국화축제 입구" },
+            { "src": "", "label": "사진 2", "caption": "노란 국화 꽃밭" },
+            { "src": "", "label": "사진 3", "caption": "포토존 기념사진" },
+            { "src": "", "label": "사진 4", "caption": "산책길 단체샷" },
+            { "src": "", "label": "사진 5", "caption": "간식 휴식 시간" },
+            { "src": "", "label": "사진 6", "caption": "돌아오는 길" }
+          ]
+        },
+        { "title": "제9회 대한민국패럴스마트폰영화제 수상", "team": "직업지원팀", "date": "2026/11/04", "image": "", "body": "", "photos": [] }
+      ]
+    },
+    { "id": "2026-10", "label": "2026년 10월", "legacyUrl": "https://busancp.oopy.io/" },
+    { "id": "2026-09", "label": "2026년 9월", "legacyUrl": "https://busancp.oopy.io/" },
+    { "id": "2026-08", "label": "2026년 8월", "legacyUrl": "https://busancp.oopy.io/" },
+    { "id": "2026-07", "label": "2026년 7월", "legacyUrl": "https://busancp.oopy.io/" },
+    { "id": "2026-h1", "label": "2026년 상반기", "legacyUrl": "https://busancp.oopy.io/" },
+    { "id": "2025-h2", "label": "2025년 하반기", "legacyUrl": "https://busancp.oopy.io/" },
+    { "id": "2025-h1", "label": "2025년 상반기", "legacyUrl": "https://busancp.oopy.io/" }
+  ]
+}

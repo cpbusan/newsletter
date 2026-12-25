@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부산뇌병변복지관 뉴스레터</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-soft: #edf1f6;
+    --ink: #162233;
+    --ink-muted: #54647a;
+    --line: #dbe2ec;
+    --accent: #1e3a5f;
+    --accent-soft: #e6edf6;
+    --accent-ink: #173052;
+    --shadow: 0 1px 2px rgba(15, 29, 48, 0.06);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f141c;
+      --surface: #17202c;
+      --surface-soft: #212c3c;
+      --ink: #edf2f8;
+      --ink-muted: #98a9bf;
+      --line: #2a374a;
+      --accent: #7aa7e0;
+      --accent-soft: #1d2d42;
+      --accent-ink: #c6dcf7;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding-bottom: 48px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px 0; }
+  header {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .issue-select-wrap { position: relative; display: inline-flex; align-items: center; }
+  .issue-select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 44px;
+    padding: 0 36px 0 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .issue-select:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .issue-select-wrap::after {
+    content: "▾";
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-ink);
+    font-size: 13px;
+    pointer-events: none;
+  }
+  .subtitle { margin: 8px 0 0; font-size: 14px; color: var(--ink-muted); }
+  .controls { margin-top: 16px; display: grid; gap: 10px; }
+  .search-wrap { position: relative; }
+  .search-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 40px 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+  }
+  .search-input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+  .clear-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    min-width: 34px;
+    min-height: 34px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 16px;
+    cursor: pointer;
+    display: none;
+  }
+  .clear-btn.show { display: inline-flex; align-items: center; justify-content: center; }
+  .chip-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; min-width: 0; scrollbar-width: none; }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 22px 2px 10px; gap: 10px; }
+  .section-head h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .count-text { font-size: 13px; color: var(--ink-muted); }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    color: inherit;
+    font-family: inherit;
+    transition: border-color .15s ease, transform .08s ease;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card:active { transform: scale(0.99); }
+  .thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #1e3a5f 0%, #2f5584 100%);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 12px 14px;
+    overflow: hidden;
+  }
+  .thumb.alt-1 { background: linear-gradient(135deg, #1e3a5f 0%, #3a5f8f 100%); }
+  .thumb.alt-2 { background: linear-gradient(135deg, #193152 0%, #2b4c73 100%); }
+  .thumb.alt-3 { background: linear-gradient(135deg, #243f66 0%, #446894 100%); }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .thumb-label {
+    position: relative;
+    z-index: 1;
+    color: rgba(255,255,255,0.94);
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(15, 29, 48, 0.45);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .thumb-hint {
+    position: relative;
+    z-index: 1;
+    color: rgba(255,255,255,0.9);
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(15, 29, 48, 0.4);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .card-body { padding: 14px 15px 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; flex: 1; }
+  .card-title { font-size: 15px; font-weight: 600; line-height: 1.42; letter-spacing: -0.01em; color: var(--ink); }
+  .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--ink-muted); }
+  .team-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    max-width: 68%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .empty {
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 14px;
+    grid-column: 1 / -1;
+  }
+  .banner-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 680px) { .banner-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .banner-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 14px;
+    min-height: 52px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+  }
+  .banner-item span:last-child { color: var(--accent); flex-shrink: 0; }
+  footer {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 680px) { footer { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+  .loc-name { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+  .loc-line { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 22, 18, 0.55);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  @media (min-width: 680px) { .modal-bg { align-items: center; } }
+  .modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 18px 20px;
+    display: grid;
+    gap: 12px;
+  }
+  .modal-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1e3a5f 0%, #3a5f8f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.92);
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .modal-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .modal h3 { margin: 0; font-size: 18px; line-height: 1.38; }
+  .modal-meta { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--ink-muted); }
+  .modal-body-text { margin: 0; font-size: 14.5px; line-height: 1.62; color: var(--ink); white-space: pre-line; }
+  .gallery-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gallery-item { border: 0; padding: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; }
+  .gallery-box {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1e3a5f 0%, #365d8c 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 8px 9px;
+    color: rgba(255,255,255,0.92);
+    font-size: 11.5px;
+    font-weight: 600;
+    overflow: hidden;
+    position: relative;
+  }
+  .gallery-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .gallery-box.g1 { background: linear-gradient(135deg, #193152 0%, #355883 100%); }
+  .gallery-box.g2 { background: linear-gradient(135deg, #214069 0%, #446a98 100%); }
+  .gallery-box.g3 { background: linear-gradient(135deg, #264873 0%, #4b74a5 100%); }
+  .gallery-cap { margin-top: 5px; font-size: 12px; color: var(--ink-muted); line-height: 1.35; }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  .btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 16, 24, 0.92);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+    z-index: 80;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-frame {
+    width: 100%;
+    max-width: 720px;
+    max-height: 70vh;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1e3a5f 0%, #446a98 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    overflow: hidden;
+  }
+  .lightbox-frame img { width: 100%; height: 100%; object-fit: contain; background: #0b111a; }
+  .lightbox-cap { color: rgba(255,255,255,0.9); font-size: 14px; text-align: center; }
+  .lightbox-nav { display: flex; gap: 10px; }
+  .lb-btn {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand-row">
+      <h1>부산뇌병변복지관 뉴스레터</h1>
+      <div class="issue-select-wrap">
+        <select id="issueSelect" class="issue-select" aria-label="호수 선택"></select>
+      </div>
+    </div>
+    <p class="subtitle">복지관의 한 달 소식을 팀별·키워드로 편하게 찾아보세요.</p>
+    <div class="controls">
+      <div class="search-wrap">
+        <input id="q" class="search-input" type="search" placeholder="제목이나 팀 이름으로 찾아보기 (예: 영화제, 주간보호, AI)">
+        <button id="clearQ" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
+      </div>
+      <div id="teamChips" class="chip-row" role="tablist" aria-label="팀별 필터"></div>
+    </div>
+  </header>
+
+  <div class="section-head">
+    <h2 id="issueHeading">소식</h2>
+    <span id="countText" class="count-text"></span>
+  </div>
+  <div id="postGrid" class="grid"></div>
+
+  <div class="section-head">
+    <h2>자주 찾는 안내</h2>
+  </div>
+  <div class="banner-list">
+    <a class="banner-item" href="https://busancp.oopy.io/" target="_blank" rel="noopener">
+      <span>[홍보] 장애인활동지원센터</span><span>→</span>
+    </a>
+    <a class="banner-item" href="https://busancp.oopy.io/" target="_blank" rel="noopener">
+      <span>[Q&amp;A] 장애인활동지원센터</span><span>→</span>
+    </a>
+    <a class="banner-item" href="https://busancp.oopy.io/" target="_blank" rel="noopener">
+      <span>[홍보] 상상누림터</span><span>→</span>
+    </a>
+  </div>
+
+  <footer>
+    <div>
+      <div class="loc-name">부산뇌병변복지관</div>
+      <div class="loc-line">부산광역시 북구 학사로 246<br>전화 051-333-3888 · 팩스 051-333-0297</div>
+    </div>
+    <div>
+      <div class="loc-name">부설 주간보호센터</div>
+      <div class="loc-line">부산광역시 북구 학사로 246, 3층<br>전화 051-332-5005 · 팩스 051-333-0297</div>
+    </div>
+    <div>
+      <div class="loc-name">CCI 마실 장애인주간보호센터</div>
+      <div class="loc-line">부산광역시 북구 금곡대로285번길 46 큐빅스타워, 6층<br>전화 051-711-9036 · 팩스 051-711-9035</div>
+    </div>
+  </footer>
+</div>
+
+<div id="modalBg" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div id="modalThumb" class="modal-thumb"></div>
+    <div class="modal-meta">
+      <span id="modalTeam" class="team-tag"></span>
+      <span id="modalDate"></span>
+    </div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalBody" class="modal-body-text"></p>
+    <div id="galleryWrap">
+      <div class="gallery-head">
+        <span id="galleryTitle">첨부 사진</span>
+        <span>눌러서 크게 보기</span>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+    <div class="modal-actions">
+      <a id="openOrig" class="btn primary" href="https://busancp.oopy.io/" target="_blank" rel="noopener">기존 페이지 열기</a>
+      <button id="closeModal" class="btn" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div id="lbFrame" class="lightbox-frame"></div>
+  <div id="lbCap" class="lightbox-cap"></div>
+  <div class="lightbox-nav">
+    <button id="lbPrev" class="lb-btn" type="button">이전</button>
+    <button id="lbClose" class="lb-btn" type="button">닫기</button>
+    <button id="lbNext" class="lb-btn" type="button">다음</button>
+  </div>
+</div>
+
+<script>
+let ISSUES = [];
+let selectedIssueId = "";
+let selectedTeam = "전체";
+let query = "";
+let lbPhotos = [];
+let lbIdx = 0;
+
+const issueSelect = document.getElementById("issueSelect");
+const issueHeading = document.getElementById("issueHeading");
+const chipBox = document.getElementById("teamChips");
+const grid = document.getElementById("postGrid");
+const countText = document.getElementById("countText");
+const qInput = document.getElementById("q");
+const clearQ = document.getElementById("clearQ");
+const modalBg = document.getElementById("modalBg");
+
+function currentIssue() {
+  return ISSUES.find(i => i.id === selectedIssueId) || ISSUES[0] || { label: "", posts: [] };
+}
+function currentPosts() {
+  return currentIssue().posts || [];
+}
+function shortTeam(name) {
+  return name === "부설 CCI 마실 장애인주간보호센터" ? "CCI 마실" : name;
+}
+function renderIssueSelect() {
+  issueSelect.innerHTML = "";
+  ISSUES.forEach(issue => {
+    const opt = document.createElement("option");
+    opt.value = issue.id;
+    opt.textContent = issue.label;
+    if (issue.id === selectedIssueId) opt.selected = true;
+    issueSelect.appendChild(opt);
+  });
+}
+function renderChips() {
+  const list = currentPosts();
+  const teams = ["전체", ...Array.from(new Set(list.map(p => p.team)))];
+  if (!teams.includes(selectedTeam)) selectedTeam = "전체";
+  chipBox.innerHTML = "";
+  if (!list.length) return;
+  teams.forEach(team => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip" + (selectedTeam === team ? " active" : "");
+    btn.textContent = shortTeam(team);
+    btn.addEventListener("click", () => {
+      selectedTeam = team;
+      renderChips();
+      renderPosts();
+    });
+    chipBox.appendChild(btn);
+  });
+}
+function filteredPosts() {
+  const kw = query.trim().toLowerCase();
+  return currentPosts().filter(p => {
+    if (selectedTeam !== "전체" && p.team !== selectedTeam) return false;
+    if (!kw) return true;
+    return p.title.toLowerCase().includes(kw) || p.team.toLowerCase().includes(kw);
+  });
+}
+function renderPosts() {
+  const issue = currentIssue();
+  issueHeading.textContent = `${issue.label} 소식`;
+  const all = currentPosts();
+  grid.innerHTML = "";
+  if (!all.length) {
+    countText.textContent = "기존 호수";
+    const div = document.createElement("div");
+    div.className = "empty";
+    div.innerHTML = `<div style="margin-bottom:12px;"><strong>${issue.label}</strong>는 기존 우피 뉴스레터에 보관돼 있어요.</div><a class="btn primary" href="${issue.legacyUrl || "https://busancp.oopy.io/"}" target="_blank" rel="noopener">기존 페이지 열기</a>`;
+    grid.appendChild(div);
+    return;
+  }
+  const list = filteredPosts();
+  countText.textContent = `${list.length}건 / 전체 ${all.length}건`;
+  if (!list.length) {
+    const div = document.createElement("div");
+    div.className = "empty";
+    div.textContent = "조건에 맞는 소식이 없어요. 필터나 검색어를 바꿔 보세요.";
+    grid.appendChild(div);
+    return;
+  }
+  list.forEach((post, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "card";
+    const altClass = "alt-" + ((idx % 3) + 1);
+    btn.innerHTML = `
+      <div class="thumb ${altClass}">
+        <span class="thumb-label"></span>
+        <span class="thumb-hint"></span>
+      </div>
+      <div class="card-body">
+        <div class="card-title"></div>
+        <div class="card-meta">
+          <span class="team-tag"></span>
+          <span>${post.date}</span>
+        </div>
+      </div>`;
+    if (post.image) {
+      const img = document.createElement("img");
+      img.src = post.image;
+      img.alt = post.title;
+      btn.querySelector(".thumb").prepend(img);
+    }
+    const pCount = (post.photos && post.photos.length) ? post.photos.length : 0;
+    btn.querySelector(".thumb-label").textContent = shortTeam(post.team);
+    btn.querySelector(".thumb-hint").textContent = pCount ? (post.type === "photo" ? `포토 ${pCount}장` : `사진 ${pCount}장`) : "";
+    if (!pCount) btn.querySelector(".thumb-hint").style.display = "none";
+    btn.querySelector(".card-title").textContent = post.title;
+    btn.querySelector(".team-tag").textContent = shortTeam(post.team);
+    btn.addEventListener("click", () => openModal(post));
+    grid.appendChild(btn);
+  });
+}
+function openLightbox(photos, idx) {
+  lbPhotos = photos;
+  lbIdx = idx;
+  renderLightbox();
+  document.getElementById("lightbox").classList.add("open");
+}
+function renderLightbox() {
+  const p = lbPhotos[lbIdx];
+  if (!p) return;
+  const frame = document.getElementById("lbFrame");
+  if (p.src) {
+    frame.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = p.src;
+    img.alt = p.caption || p.label || "사진";
+    frame.appendChild(img);
+  } else {
+    frame.textContent = `${p.label || "사진"} (${lbIdx + 1}/${lbPhotos.length})`;
+  }
+  document.getElementById("lbCap").textContent = p.caption || "";
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+function openModal(post) {
+  const photos = (post.photos && post.photos.length) ? post.photos : [];
+  const mt = document.getElementById("modalThumb");
+  mt.innerHTML = "";
+  if (post.image) {
+    const img = document.createElement("img");
+    img.src = post.image;
+    img.alt = post.title;
+    mt.appendChild(img);
+    mt.onclick = () => openLightbox(photos.length ? photos : [{ src: post.image, label: post.title, caption: "" }], 0);
+  } else {
+    mt.textContent = shortTeam(post.team);
+    mt.onclick = null;
+  }
+  document.getElementById("modalTitle").textContent = post.title;
+  document.getElementById("modalTeam").textContent = post.team;
+  document.getElementById("modalDate").textContent = post.date;
+  const bodyEl = document.getElementById("modalBody");
+  bodyEl.textContent = post.body || "";
+  bodyEl.style.display = post.body ? "block" : "none";
+  const gWrap = document.getElementById("galleryWrap");
+  const gGrid = document.getElementById("galleryGrid");
+  gGrid.innerHTML = "";
+  if (photos.length) {
+    gWrap.style.display = "block";
+    document.getElementById("galleryTitle").textContent = post.type === "photo" ? `포토스토리 (${photos.length}장)` : `첨부 사진 (${photos.length}장)`;
+    photos.forEach((p, i) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "gallery-item";
+      item.innerHTML = `<div class="gallery-box g${(i % 3) + 1}"></div><div class="gallery-cap"></div>`;
+      const box = item.querySelector(".gallery-box");
+      if (p.src) {
+        const img = document.createElement("img");
+        img.src = p.src;
+        img.alt = p.caption || p.label || "사진";
+        box.appendChild(img);
+      } else {
+        box.textContent = `${p.label || "사진 " + (i + 1)}`;
+      }
+      item.querySelector(".gallery-cap").textContent = p.caption || "";
+      item.addEventListener("click", () => openLightbox(photos, i));
+      gGrid.appendChild(item);
+    });
+  } else {
+    gWrap.style.display = "none";
+  }
+  const orig = document.getElementById("openOrig");
+  orig.href = post.url || "https://busancp.oopy.io/";
+  orig.textContent = post.url ? "원문 열기" : "기존 페이지 열기";
+  modalBg.classList.add("open");
+}
+function closeModal() { modalBg.classList.remove("open"); }
+
+issueSelect.addEventListener("change", () => {
+  selectedIssueId = issueSelect.value;
+  selectedTeam = "전체";
+  query = "";
+  qInput.value = "";
+  clearQ.classList.remove("show");
+  renderChips();
+  renderPosts();
+});
+qInput.addEventListener("input", () => {
+  query = qInput.value;
+  clearQ.classList.toggle("show", query.length > 0);
+  renderPosts();
+});
+clearQ.addEventListener("click", () => {
+  qInput.value = "";
+  query = "";
+  clearQ.classList.remove("show");
+  renderPosts();
+  qInput.focus();
+});
+document.getElementById("closeModal").addEventListener("click", closeModal);
+modalBg.addEventListener("click", e => { if (e.target === modalBg) closeModal(); });
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+document.getElementById("lbPrev").addEventListener("click", () => {
+  if (!lbPhotos.length) return;
+  lbIdx = (lbIdx - 1 + lbPhotos.length) % lbPhotos.length;
+  renderLightbox();
+});
+document.getElementById("lbNext").addEventListener("click", () => {
+  if (!lbPhotos.length) return;
+  lbIdx = (lbIdx + 1) % lbPhotos.length;
+  renderLightbox();
+});
+document.getElementById("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") closeLightbox(); });
+
+fetch("data.json")
+  .then(r => r.json())
+  .then(data => {
+    ISSUES = data.issues || [];
+    selectedIssueId = ISSUES[0] ? ISSUES[0].id : "";
+    renderIssueSelect();
+    renderChips();
+    renderPosts();
+  })
+  .catch(() => {
+    grid.innerHTML = `<div class="empty">데이터 파일(data.json)을 불러오지 못했어요.</div>`;
+  });
+</script>
+</body>
+</html>
