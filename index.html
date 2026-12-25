@@ -754,7 +754,7 @@ document.getElementById("lbNext").addEventListener("click", () => {
 });
 document.getElementById("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") closeLightbox(); });
 
-fetch("data.json")
+fetch("data.json", { cache: "no-store" })
   .then(r => r.json())
   .then(data => {
     ISSUES = data.issues || [];
