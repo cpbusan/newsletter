@@ -71,6 +71,12 @@
     { "id": "2026-07", "label": "2026년 7월", "legacyUrl": "https://busancp.notion.site/2026-7-3b9b64996fc680f689bee1075c2e69cf" },
     { "id": "2026-h1", "label": "2026년 상반기", "legacyUrl": "https://busancp.oopy.io/" },
     { "id": "2025-h2", "label": "2025년 하반기", "legacyUrl": "https://busancp.oopy.io/" },
-    { "id": "2025-h1", "label": "2025년 상반기", "legacyUrl": "https://busancp.oopy.io/" }
+    { "id": "2025-06", "label": "2025년 6월", "legacyUrl": "https://busancp.notion.site/2025-06-241b64996fc680e7bf3cdc456ca9088c" },
+    { "id": "2025-05", "label": "2025년 5월", "legacyUrl": "https://busancp.notion.site/2025-05-224b64996fc680e2801fc8d941174064" },
+    { "id": "2025-04", "label": "2025년 4월", "legacyUrl": "https://busancp.notion.site/2025-04-20db64996fc6805289f6e3c1d1ea50fb" },
+    { "id": "2025-03", "label": "2025년 3월", "legacyUrl": "https://busancp.notion.site/2025-03-1d9b64996fc68073a79ce8518a4e7733" },
+    { "id": "2025-02", "label": "2025년 2월", "legacyUrl": "https://busancp.notion.site/2025-02" },
+    { "id": "2025-01", "label": "2025년 1월", "legacyUrl": "https://busancp.notion.site/2025-01" },
+    { "id": "2024-12", "label": "2024년 12월", "legacyUrl": "https://busancp.notion.site/2024-12" }
   ]
 }
