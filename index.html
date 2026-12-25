@@ -778,8 +778,13 @@ function openModal(post) {
     gWrap.style.display = "none";
   }
   const orig = document.getElementById("openOrig");
-  orig.href = post.url || "https://busancp.oopy.io/";
-  orig.textContent = post.linkLabel || (post.url ? "원문 열기" : "기존 페이지 열기");
+  if (post.url) {
+    orig.style.display = "inline-flex";
+    orig.href = post.url;
+    orig.textContent = post.linkLabel || "원문 열기";
+  } else {
+    orig.style.display = "none";
+  }
   modalBg.classList.add("open");
 }
 function closeModal() {
