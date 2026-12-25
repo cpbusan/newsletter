@@ -590,7 +590,10 @@ function renderPosts() {
     div.className = "empty";
     const isNotion = String(issue.legacyUrl || "").includes("notion.site");
     const whereText = isNotion ? "노션 페이지" : "우피 뉴스레터";
-    div.innerHTML = `<div style="margin-bottom:12px;"><strong>${issue.label}</strong>는 기존 ${whereText}에 보관돼 있어요.</div><a class="btn primary" href="${issue.legacyUrl || "https://busancp.oopy.io/"}" target="_blank" rel="noopener">기존 페이지 열기</a>`;
+    const lastCh = issue.label ? issue.label.charCodeAt(issue.label.length - 1) : 0;
+    const hasBatchim = lastCh >= 0xAC00 && lastCh <= 0xD7A3 && ((lastCh - 0xAC00) % 28 !== 0);
+    const josa = hasBatchim ? "은" : "는";
+    div.innerHTML = `<div style="margin-bottom:12px;"><strong>${issue.label}</strong>${josa} 기존 ${whereText}에 보관돼 있어요.</div><a class="btn primary" href="${issue.legacyUrl || "https://busancp.oopy.io/"}" target="_blank" rel="noopener">기존 페이지 열기</a>`;
     grid.appendChild(div);
     return;
   }
