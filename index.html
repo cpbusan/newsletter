@@ -588,7 +588,9 @@ function renderPosts() {
     countText.textContent = "기존 호수";
     const div = document.createElement("div");
     div.className = "empty";
-    div.innerHTML = `<div style="margin-bottom:12px;"><strong>${issue.label}</strong>는 기존 우피 뉴스레터에 보관돼 있어요.</div><a class="btn primary" href="${issue.legacyUrl || "https://busancp.oopy.io/"}" target="_blank" rel="noopener">기존 페이지 열기</a>`;
+    const isNotion = String(issue.legacyUrl || "").includes("notion.site");
+    const whereText = isNotion ? "노션 페이지" : "우피 뉴스레터";
+    div.innerHTML = `<div style="margin-bottom:12px;"><strong>${issue.label}</strong>는 기존 ${whereText}에 보관돼 있어요.</div><a class="btn primary" href="${issue.legacyUrl || "https://busancp.oopy.io/"}" target="_blank" rel="noopener">기존 페이지 열기</a>`;
     grid.appendChild(div);
     return;
   }
