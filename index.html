@@ -353,10 +353,11 @@
     height: 100%;
     border: 0;
   }
-  .modal-body-text { margin: 0 0 14px; font-size: 15.5px; line-height: 1.66; color: var(--ink); white-space: pre-line; }
+  .modal-body-text { margin: 0 0 16px; font-size: 17px; line-height: 1.72; color: var(--ink); white-space: pre-line; }
+  .modal-photo-divider { border: 0; border-top: 1px solid var(--line); margin: 18px 0 18px; }
   .gallery-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); margin-bottom: 8px; }
   .gallery-grid { display: block; }
-  .gallery-item { display: block; border: 0; padding: 0; margin-bottom: 12px; background: transparent; text-align: left; cursor: pointer; font-family: inherit; width: 100%; }
+  .gallery-item { display: block; border: 0; padding: 0; margin-bottom: 12px; background: transparent; text-align: left; cursor: pointer; font-family: inherit; font-size: 14.5px; width: 100%; }
   .gallery-item:last-child { margin-bottom: 0; }
   .gallery-box {
     width: 100%;
@@ -375,7 +376,7 @@
   .gallery-box.g1 { background: linear-gradient(135deg, #193152 0%, #355883 100%); }
   .gallery-box.g2 { background: linear-gradient(135deg, #214069 0%, #446a98 100%); }
   .gallery-box.g3 { background: linear-gradient(135deg, #264873 0%, #4b74a5 100%); }
-  .gallery-cap { margin-top: 6px; font-size: 13px; color: var(--ink-muted); line-height: 1.4; }
+  .gallery-cap { margin-top: 6px; font-size: 14.5px; color: var(--ink-muted); line-height: 1.45; }
   .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
   .btn {
     min-height: 44px;
@@ -522,6 +523,7 @@
       </div>
       <div id="galleryGrid" class="gallery-grid"></div>
     </div>
+    <hr id="photoDivider" class="modal-photo-divider" style="display:none;">
     <p id="modalBody" class="modal-body-text"></p>
     <div id="videoWrap" class="video-wrap" style="display:none;"></div>
     <div class="modal-actions">
@@ -781,6 +783,9 @@ function openModal(post) {
   const bodyEl = document.getElementById("modalBody");
   bodyEl.textContent = post.body || "";
   bodyEl.style.display = post.body ? "block" : "none";
+  const dividerEl = document.getElementById("photoDivider");
+  const hasVisualTop = photos.length > 0 || Boolean(post.image);
+  dividerEl.style.display = (hasVisualTop && post.body) ? "block" : "none";
   const vWrap = document.getElementById("videoWrap");
   vWrap.innerHTML = "";
   if (post.youtubeId) {
