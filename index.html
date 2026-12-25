@@ -341,7 +341,7 @@
   .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
   .btn {
     min-height: 44px;
-    padding: 0 16px;
+    padding: 10px 16px;
     border-radius: 12px;
     border: 1px solid var(--line);
     background: var(--surface);
@@ -349,6 +349,8 @@
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
     cursor: pointer;
     text-decoration: none;
     display: inline-flex;
@@ -751,7 +753,7 @@ function openModal(post) {
   }
   const orig = document.getElementById("openOrig");
   orig.href = post.url || "https://busancp.oopy.io/";
-  orig.textContent = post.url ? "원문 열기" : "기존 페이지 열기";
+  orig.textContent = post.linkLabel || (post.url ? "원문 열기" : "기존 페이지 열기");
   modalBg.classList.add("open");
 }
 function closeModal() { modalBg.classList.remove("open"); }
