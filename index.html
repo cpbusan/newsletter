@@ -242,6 +242,7 @@
     font-weight: 600;
     line-height: 1.25;
   }
+  .meta-badge.photo { background: #eef1f5; color: #475467; }
   .meta-badge.video { background: #fdecec; color: #b42318; }
   .meta-badge.link { background: #eaf2ff; color: #1e4fa3; }
   .empty {
@@ -745,6 +746,13 @@ function renderPosts() {
     btn.querySelector(".card-title").textContent = post.title;
     btn.querySelector(".team-tag").textContent = shortTeam(post.team);
     const badgeWrap = btn.querySelector(".meta-badges");
+    const pCount = (post.photos && post.photos.length) ? post.photos.length : 0;
+    if (pCount >= 2) {
+      const pb = document.createElement("span");
+      pb.className = "meta-badge photo";
+      pb.textContent = `사진 ${pCount}`;
+      badgeWrap.appendChild(pb);
+    }
     const hasVideo = Boolean(post.youtubeId);
     const rawUrl = String(post.url || "").trim();
     const isSameYtUrl = hasVideo && rawUrl.includes(post.youtubeId);
