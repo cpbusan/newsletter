@@ -68,8 +68,9 @@
           "date": "2026/11/04",
           "type": "article",
           "image": "images/2026-11/parallel-film-1.jpg",
-          "url": "https://www.youtube.com/channel/UCBge2M7Dc-f1MQ72Y2Ta-gw",
-          "linkLabel": "유튜브 채널 바로가기",
+          "url": "https://www.youtube.com/watch?v=y7Lom7o19BA",
+          "linkLabel": "유튜브에서 영상 보기",
+          "youtubeId": "y7Lom7o19BA",
           "body": "권리중심 일자리 참여자들이 함께 만든 스마트폰 영화 「마음을 내리는 까페」가 제9회 대한민국패럴스마트폰영화제에서 입선상을 받았습니다! 🎉\n\n모든 참여자가 시상식에 참석하지는 못했지만, 박용복 과장과 김태규 참여자가 대표로 참석해 수상의 기쁨을 함께 나눴습니다.\n\n연극 무대를 넘어 직접 영화를 촬영하고 배우로 참여하며 새로운 도전에 나선 뜻깊은 시간이었습니다. 함께 땀 흘려 만든 작품이 좋은 결실을 맺어 더욱 기쁘고 감사합니다.\n\n「마음을 내리는 까페」의 수상을 진심으로 축하해 주세요! 💗",
           "photos": [
             { "src": "images/2026-11/parallel-film-1.jpg", "label": "사진 1", "caption": "수상 기념 촬영" },
