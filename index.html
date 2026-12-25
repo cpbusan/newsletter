@@ -354,6 +354,7 @@
     border: 0;
   }
   .modal-body-text { margin: 0 0 16px; font-size: 17px; line-height: 1.72; color: var(--ink); white-space: pre-line; }
+  .modal-body-text u { text-underline-offset: 3px; }
   .modal-photo-divider { border: 0; border-top: 1px solid var(--line); margin: 18px 0 18px; }
   .gallery-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); margin-bottom: 8px; }
   .gallery-grid { display: block; }
@@ -758,6 +759,28 @@ function renderLightbox() {
 function closeLightbox() {
   document.getElementById("lightbox").classList.remove("open");
 }
+const TEXT_COLORS = {
+  navy: "#1e3a5f",
+  blue: "#2563eb",
+  red: "#c62828",
+  green: "#1b7a46",
+  orange: "#c2410c",
+  gray: "#64748b"
+};
+function formatSafeBody(raw) {
+  let s = String(raw || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+  s = s.replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/__([\s\S]+?)__/g, "<u>$1</u>");
+  s = s.replace(/\[색:(navy|blue|red|green|orange|gray)\]([\s\S]+?)\[\/색\]/g, (_, c, txt) => {
+    return `<span style="color:${TEXT_COLORS[c] || "#1e3a5f"}">${txt}</span>`;
+  });
+  return s;
+}
 function openModal(post) {
   const photos = (post.photos && post.photos.length) ? post.photos : [];
   const mt = document.getElementById("modalThumb");
@@ -781,7 +804,7 @@ function openModal(post) {
   document.getElementById("modalTeam").textContent = post.team;
   document.getElementById("modalDate").textContent = post.date;
   const bodyEl = document.getElementById("modalBody");
-  bodyEl.textContent = post.body || "";
+  bodyEl.innerHTML = formatSafeBody(post.body || "");
   bodyEl.style.display = post.body ? "block" : "none";
   const dividerEl = document.getElementById("photoDivider");
   const hasVisualTop = photos.length > 0 || Boolean(post.image);
