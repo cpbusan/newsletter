@@ -59,12 +59,18 @@
     flex-wrap: wrap;
   }
   h1 { margin: 0; font-size: 25px; font-weight: 700; letter-spacing: -0.02em; }
+  .issue-picker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
   .issue-select-wrap { position: relative; display: inline-flex; align-items: center; }
   .issue-select {
     appearance: none;
     -webkit-appearance: none;
     min-height: 44px;
-    padding: 0 36px 0 14px;
+    padding: 0 34px 0 14px;
     border-radius: 12px;
     border: 1.5px solid var(--accent);
     background: var(--accent-soft);
@@ -78,7 +84,7 @@
   .issue-select-wrap::after {
     content: "▾";
     position: absolute;
-    right: 13px;
+    right: 12px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--accent-ink);
@@ -400,8 +406,13 @@
   <header>
     <div class="brand-row">
       <h1>부산뇌병변복지관 뉴스레터</h1>
-      <div class="issue-select-wrap">
-        <select id="issueSelect" class="issue-select" aria-label="호수 선택"></select>
+      <div class="issue-picker">
+        <div class="issue-select-wrap">
+          <select id="yearSelect" class="issue-select" aria-label="연도 선택"></select>
+        </div>
+        <div class="issue-select-wrap">
+          <select id="monthSelect" class="issue-select" aria-label="월 선택"></select>
+        </div>
       </div>
     </div>
     <p class="subtitle">복지관의 한 달 소식을 팀별·키워드로 편하게 찾아보세요.</p>
@@ -426,13 +437,13 @@
     <h2>자주 찾는 안내</h2>
   </div>
   <div class="banner-list">
-    <a class="banner-item" href="https://busancp.oopy.io/" target="_blank" rel="noopener">
+    <a class="banner-item" href="https://busancp.notion.site/5a7b64996fc683e7a9f0815d6835b205" target="_blank" rel="noopener">
       <span>[홍보] 장애인활동지원센터</span><span>→</span>
     </a>
-    <a class="banner-item" href="https://busancp.oopy.io/" target="_blank" rel="noopener">
+    <a class="banner-item" href="https://busancp.notion.site/Q-A-0b1b64996fc683aa89c6811593ce1f52" target="_blank" rel="noopener">
       <span>[Q&amp;A] 장애인활동지원센터</span><span>→</span>
     </a>
-    <a class="banner-item" href="https://busancp.oopy.io/" target="_blank" rel="noopener">
+    <a class="banner-item" href="https://busancp.notion.site/900b64996fc68209ace801cce80d5037" target="_blank" rel="noopener">
       <span>[홍보] 상상누림터</span><span>→</span>
     </a>
   </div>
@@ -506,7 +517,8 @@ const OFFICIAL_TEAMS = [
   "부설 CCI 마실 장애인주간보호센터"
 ];
 
-const issueSelect = document.getElementById("issueSelect");
+const yearSelect = document.getElementById("yearSelect");
+const monthSelect = document.getElementById("monthSelect");
 const issueHeading = document.getElementById("issueHeading");
 const teamSelect = document.getElementById("teamSelect");
 const grid = document.getElementById("postGrid");
@@ -524,14 +536,41 @@ function currentPosts() {
 function shortTeam(name) {
   return name;
 }
-function renderIssueSelect() {
-  issueSelect.innerHTML = "";
-  ISSUES.forEach(issue => {
+function issueYear(issue) {
+  const m = String(issue.id || "").match(/^(\d{4})-/);
+  return m ? m[1] : "";
+}
+function issueMonthLabel(issue) {
+  const m = String(issue.id || "").match(/^\d{4}-(\d{2})$/);
+  if (m) return `${parseInt(m[1], 10)}월`;
+  return String(issue.label || "").replace(/^\d{4}년\s*/, "");
+}
+function getYears() {
+  return Array.from(new Set(ISSUES.map(issueYear).filter(Boolean))).sort((a, b) => b.localeCompare(a));
+}
+function getIssuesForYear(year) {
+  return ISSUES.filter(i => issueYear(i) === year);
+}
+function renderIssueSelectors() {
+  const cur = currentIssue();
+  const years = getYears();
+  const activeYear = issueYear(cur) || years[0] || "";
+  yearSelect.innerHTML = "";
+  years.forEach(y => {
+    const opt = document.createElement("option");
+    opt.value = y;
+    opt.textContent = `${y}년`;
+    if (y === activeYear) opt.selected = true;
+    yearSelect.appendChild(opt);
+  });
+  const monthIssues = getIssuesForYear(activeYear);
+  monthSelect.innerHTML = "";
+  monthIssues.forEach(issue => {
     const opt = document.createElement("option");
     opt.value = issue.id;
-    opt.textContent = issue.label;
+    opt.textContent = issueMonthLabel(issue);
     if (issue.id === selectedIssueId) opt.selected = true;
-    issueSelect.appendChild(opt);
+    monthSelect.appendChild(opt);
   });
 }
 function renderTeamSelect() {
@@ -721,14 +760,22 @@ teamSelect.addEventListener("change", () => {
   selectedTeam = teamSelect.value;
   renderPosts();
 });
-issueSelect.addEventListener("change", () => {
-  selectedIssueId = issueSelect.value;
+function selectIssue(id) {
+  selectedIssueId = id;
   selectedTeam = "전체";
   query = "";
   qInput.value = "";
   clearQ.classList.remove("show");
+  renderIssueSelectors();
   renderTeamSelect();
   renderPosts();
+}
+yearSelect.addEventListener("change", () => {
+  const list = getIssuesForYear(yearSelect.value);
+  if (list.length) selectIssue(list[0].id);
+});
+monthSelect.addEventListener("change", () => {
+  selectIssue(monthSelect.value);
 });
 qInput.addEventListener("input", () => {
   query = qInput.value;
@@ -762,7 +809,7 @@ fetch("data.json", { cache: "no-store" })
   .then(data => {
     ISSUES = data.issues || [];
     selectedIssueId = ISSUES[0] ? ISSUES[0].id : "";
-    renderIssueSelect();
+    renderIssueSelectors();
     renderTeamSelect();
     renderPosts();
   })
