@@ -738,8 +738,10 @@ function renderPosts() {
       img.src = post.image;
       img.alt = post.title;
       btn.querySelector(".thumb").prepend(img);
+      btn.querySelector(".thumb-label").style.display = "none";
+    } else {
+      btn.querySelector(".thumb-label").textContent = shortTeam(post.team);
     }
-    btn.querySelector(".thumb-label").textContent = shortTeam(post.team);
     btn.querySelector(".card-title").textContent = post.title;
     btn.querySelector(".team-tag").textContent = shortTeam(post.team);
     const badgeWrap = btn.querySelector(".meta-badges");
