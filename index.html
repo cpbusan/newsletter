@@ -314,6 +314,18 @@
   .modal-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .modal h3 { margin: 0; font-size: 20px; line-height: 1.4; }
   .modal-meta { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-muted); }
+  .video-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+  }
+  .video-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
   .modal-body-text { margin: 0; font-size: 15.5px; line-height: 1.66; color: var(--ink); white-space: pre-line; }
   .gallery-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); }
   .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -475,6 +487,7 @@
     </div>
     <h3 id="modalTitle"></h3>
     <p id="modalBody" class="modal-body-text"></p>
+    <div id="videoWrap" class="video-wrap" style="display:none;"></div>
     <div id="galleryWrap">
       <div class="gallery-head">
         <span id="galleryTitle">첨부 사진</span>
@@ -724,6 +737,19 @@ function openModal(post) {
   const bodyEl = document.getElementById("modalBody");
   bodyEl.textContent = post.body || "";
   bodyEl.style.display = post.body ? "block" : "none";
+  const vWrap = document.getElementById("videoWrap");
+  vWrap.innerHTML = "";
+  if (post.youtubeId) {
+    vWrap.style.display = "block";
+    const ifr = document.createElement("iframe");
+    ifr.src = `https://www.youtube.com/embed/${encodeURIComponent(post.youtubeId)}`;
+    ifr.title = post.title;
+    ifr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    ifr.allowFullscreen = true;
+    vWrap.appendChild(ifr);
+  } else {
+    vWrap.style.display = "none";
+  }
   const gWrap = document.getElementById("galleryWrap");
   const gGrid = document.getElementById("galleryGrid");
   gGrid.innerHTML = "";
@@ -756,7 +782,10 @@ function openModal(post) {
   orig.textContent = post.linkLabel || (post.url ? "원문 열기" : "기존 페이지 열기");
   modalBg.classList.add("open");
 }
-function closeModal() { modalBg.classList.remove("open"); }
+function closeModal() {
+  document.getElementById("videoWrap").innerHTML = "";
+  modalBg.classList.remove("open");
+}
 
 teamSelect.addEventListener("change", () => {
   selectedTeam = teamSelect.value;
