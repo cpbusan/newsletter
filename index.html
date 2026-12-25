@@ -273,28 +273,48 @@
   @media (min-width: 680px) { footer { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
   .loc-name { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
   .loc-line { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
-  .modal-bg {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 22, 18, 0.55);
+  .modal-bg { display: none; }
+  .article-view {
     display: none;
-    align-items: flex-end;
-    justify-content: center;
-    z-index: 50;
-    padding: 16px;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px 48px;
   }
-  .modal-bg.open { display: flex; }
-  @media (min-width: 680px) { .modal-bg { align-items: center; } }
+  .article-view.open {
+    display: block;
+    animation: pageIn 0.22s ease-out;
+  }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1.5px solid var(--accent);
+    background: var(--surface);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .back-btn.full { width: 100%; }
+  .article-top-bar { margin-bottom: 14px; }
+  .article-bottom-bar { margin-top: 16px; }
   .modal {
     width: 100%;
-    max-width: 560px;
-    max-height: 88vh;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 18px;
-    padding: 20px 18px 20px;
+    padding: 22px 18px 24px;
+    box-shadow: var(--shadow);
     display: block;
   }
   .modal > * { margin-bottom: 14px; }
@@ -422,7 +442,7 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="listView" class="wrap">
   <header>
     <div class="brand-row">
       <h1>부산뇌병변복지관 뉴스레터</h1>
@@ -484,8 +504,11 @@
   </footer>
 </div>
 
-<div id="modalBg" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal">
+<div id="articleView" class="article-view" role="main" aria-labelledby="modalTitle">
+  <div class="article-top-bar">
+    <button id="backTop" class="back-btn" type="button">← 목록으로 돌아가기</button>
+  </div>
+  <article class="modal">
     <div class="modal-meta">
       <span id="modalTeam" class="team-tag"></span>
       <span id="modalDate"></span>
@@ -503,8 +526,10 @@
     <div id="videoWrap" class="video-wrap" style="display:none;"></div>
     <div class="modal-actions">
       <a id="openOrig" class="btn primary" href="https://busancp.oopy.io/" target="_blank" rel="noopener">기존 페이지 열기</a>
-      <button id="closeModal" class="btn" type="button">닫기</button>
     </div>
+  </article>
+  <div class="article-bottom-bar">
+    <button id="backBottom" class="back-btn full" type="button">← 목록으로 돌아가기</button>
   </div>
 </div>
 
@@ -546,7 +571,9 @@ const grid = document.getElementById("postGrid");
 const countText = document.getElementById("countText");
 const qInput = document.getElementById("q");
 const clearQ = document.getElementById("clearQ");
-const modalBg = document.getElementById("modalBg");
+const listView = document.getElementById("listView");
+const articleView = document.getElementById("articleView");
+let savedScrollY = 0;
 
 function currentIssue() {
   return ISSUES.find(i => i.id === selectedIssueId) || ISSUES[0] || { label: "", posts: [] };
@@ -796,11 +823,26 @@ function openModal(post) {
   } else {
     orig.style.display = "none";
   }
-  modalBg.classList.add("open");
+  savedScrollY = window.scrollY || 0;
+  listView.style.display = "none";
+  articleView.classList.add("open");
+  window.scrollTo(0, 0);
+  if (history.state?.view !== "article") {
+    history.pushState({ view: "article" }, "", "#article");
+  }
+}
+function showList() {
+  document.getElementById("videoWrap").innerHTML = "";
+  articleView.classList.remove("open");
+  listView.style.display = "block";
+  window.scrollTo(0, savedScrollY);
 }
 function closeModal() {
-  document.getElementById("videoWrap").innerHTML = "";
-  modalBg.classList.remove("open");
+  if (history.state?.view === "article") {
+    history.back();
+  } else {
+    showList();
+  }
 }
 
 teamSelect.addEventListener("change", () => {
@@ -836,8 +878,16 @@ clearQ.addEventListener("click", () => {
   renderPosts();
   qInput.focus();
 });
-document.getElementById("closeModal").addEventListener("click", closeModal);
-modalBg.addEventListener("click", e => { if (e.target === modalBg) closeModal(); });
+document.getElementById("backTop").addEventListener("click", closeModal);
+document.getElementById("backBottom").addEventListener("click", closeModal);
+window.addEventListener("popstate", () => {
+  if (document.getElementById("lightbox").classList.contains("open")) {
+    closeLightbox();
+  }
+  if (articleView.classList.contains("open")) {
+    showList();
+  }
+});
 document.getElementById("lbClose").addEventListener("click", closeLightbox);
 document.getElementById("lbPrev").addEventListener("click", () => {
   if (!lbPhotos.length) return;
