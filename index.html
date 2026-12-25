@@ -94,7 +94,7 @@
   }
   @media (min-width: 680px) {
     .controls {
-      grid-template-columns: minmax(0, 1fr) 260px;
+      grid-template-columns: 260px minmax(0, 1fr);
       align-items: center;
     }
   }
@@ -406,12 +406,12 @@
     </div>
     <p class="subtitle">복지관의 한 달 소식을 팀별·키워드로 편하게 찾아보세요.</p>
     <div class="controls">
+      <div class="team-select-wrap">
+        <select id="teamSelect" class="team-select" aria-label="팀 선택"></select>
+      </div>
       <div class="search-wrap">
         <input id="q" class="search-input" type="search" placeholder="제목이나 팀 이름으로 찾아보기 (예: 영화제, 주간보호, AI)">
         <button id="clearQ" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
-      </div>
-      <div class="team-select-wrap">
-        <select id="teamSelect" class="team-select" aria-label="팀 선택"></select>
       </div>
     </div>
   </header>
