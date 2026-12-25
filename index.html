@@ -86,11 +86,22 @@
     pointer-events: none;
   }
   .subtitle { margin: 8px 0 0; font-size: 15.5px; color: var(--ink-muted); }
-  .controls { margin-top: 16px; display: grid; gap: 10px; }
+  .controls {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .controls {
+      grid-template-columns: minmax(0, 1fr) 260px;
+      align-items: center;
+    }
+  }
   .search-wrap { position: relative; }
   .search-input {
     width: 100%;
-    min-height: 44px;
+    min-height: 46px;
     padding: 10px 40px 10px 14px;
     border-radius: 12px;
     border: 1px solid var(--line);
@@ -116,22 +127,33 @@
     display: none;
   }
   .clear-btn.show { display: inline-flex; align-items: center; justify-content: center; }
-  .chip-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; min-width: 0; scrollbar-width: none; }
-  .chip-row::-webkit-scrollbar { display: none; }
-  .chip {
-    flex: 0 0 auto;
-    min-height: 40px;
-    padding: 0 14px;
-    border-radius: 999px;
+  .team-select-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+  .team-select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 36px 0 14px;
+    border-radius: 12px;
     border: 1px solid var(--line);
     background: var(--surface);
-    color: var(--ink-muted);
+    color: var(--ink);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 500;
     cursor: pointer;
   }
-  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .team-select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+  .team-select-wrap::after {
+    content: "▾";
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-muted);
+    font-size: 13px;
+    pointer-events: none;
+  }
   .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 22px 2px 10px; gap: 10px; }
   .section-head h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
   .count-text { font-size: 14px; color: var(--ink-muted); }
@@ -388,7 +410,9 @@
         <input id="q" class="search-input" type="search" placeholder="제목이나 팀 이름으로 찾아보기 (예: 영화제, 주간보호, AI)">
         <button id="clearQ" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
       </div>
-      <div id="teamChips" class="chip-row" role="tablist" aria-label="팀별 필터"></div>
+      <div class="team-select-wrap">
+        <select id="teamSelect" class="team-select" aria-label="팀 선택"></select>
+      </div>
     </div>
   </header>
 
@@ -470,9 +494,21 @@ let query = "";
 let lbPhotos = [];
 let lbIdx = 0;
 
+const OFFICIAL_TEAMS = [
+  "권익옹호팀",
+  "기능향상팀",
+  "사업기획팀",
+  "상담사례지원팀",
+  "장애인활동지원센터",
+  "운영지원팀",
+  "직업지원팀",
+  "부설 주간보호센터",
+  "부설 CCI 마실 장애인주간보호센터"
+];
+
 const issueSelect = document.getElementById("issueSelect");
 const issueHeading = document.getElementById("issueHeading");
-const chipBox = document.getElementById("teamChips");
+const teamSelect = document.getElementById("teamSelect");
 const grid = document.getElementById("postGrid");
 const countText = document.getElementById("countText");
 const qInput = document.getElementById("q");
@@ -498,23 +534,25 @@ function renderIssueSelect() {
     issueSelect.appendChild(opt);
   });
 }
-function renderChips() {
-  const list = currentPosts();
-  const teams = ["전체", ...Array.from(new Set(list.map(p => p.team)))];
-  if (!teams.includes(selectedTeam)) selectedTeam = "전체";
-  chipBox.innerHTML = "";
-  if (!list.length) return;
-  teams.forEach(team => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "chip" + (selectedTeam === team ? " active" : "");
-    btn.textContent = shortTeam(team);
-    btn.addEventListener("click", () => {
-      selectedTeam = team;
-      renderChips();
-      renderPosts();
-    });
-    chipBox.appendChild(btn);
+function renderTeamSelect() {
+  const existing = currentPosts().map(p => p.team).filter(Boolean);
+  const extraMain = Array.from(new Set(existing))
+    .filter(t => !OFFICIAL_TEAMS.includes(t))
+    .sort((a, b) => a.localeCompare(b, "ko"));
+  const ordered = [
+    ...OFFICIAL_TEAMS.slice(0, 7),
+    ...extraMain,
+    ...OFFICIAL_TEAMS.slice(7)
+  ];
+  const options = ["전체", ...ordered];
+  if (!options.includes(selectedTeam)) selectedTeam = "전체";
+  teamSelect.innerHTML = "";
+  options.forEach(team => {
+    const opt = document.createElement("option");
+    opt.value = team;
+    opt.textContent = team === "전체" ? "전체 팀" : team;
+    if (team === selectedTeam) opt.selected = true;
+    teamSelect.appendChild(opt);
   });
 }
 function teamGroupRank(team) {
@@ -674,13 +712,17 @@ function openModal(post) {
 }
 function closeModal() { modalBg.classList.remove("open"); }
 
+teamSelect.addEventListener("change", () => {
+  selectedTeam = teamSelect.value;
+  renderPosts();
+});
 issueSelect.addEventListener("change", () => {
   selectedIssueId = issueSelect.value;
   selectedTeam = "전체";
   query = "";
   qInput.value = "";
   clearQ.classList.remove("show");
-  renderChips();
+  renderTeamSelect();
   renderPosts();
 });
 qInput.addEventListener("input", () => {
@@ -716,7 +758,7 @@ fetch("data.json")
     ISSUES = data.issues || [];
     selectedIssueId = ISSUES[0] ? ISSUES[0].id : "";
     renderIssueSelect();
-    renderChips();
+    renderTeamSelect();
     renderPosts();
   })
   .catch(() => {
