@@ -913,6 +913,9 @@ fetch("data.json", { cache: "no-store" })
     const reqIssue = params.get("issue") || "";
     const matched = ISSUES.find(i => i.id === reqIssue);
     selectedIssueId = matched ? matched.id : (ISSUES[0] ? ISSUES[0].id : "");
+    if (selectedIssueId && !reqIssue) {
+      history.replaceState(null, "", `${window.location.pathname}?issue=${encodeURIComponent(selectedIssueId)}`);
+    }
     renderIssueSelectors();
     renderTeamSelect();
     renderPosts();
