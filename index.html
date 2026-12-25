@@ -722,7 +722,6 @@ function renderPosts() {
     btn.innerHTML = `
       <div class="thumb ${altClass}">
         <span class="thumb-label"></span>
-        <span class="thumb-hint"></span>
       </div>
       <div class="card-body">
         <div class="card-title"></div>
@@ -740,10 +739,7 @@ function renderPosts() {
       img.alt = post.title;
       btn.querySelector(".thumb").prepend(img);
     }
-    const pCount = (post.photos && post.photos.length) ? post.photos.length : 0;
     btn.querySelector(".thumb-label").textContent = shortTeam(post.team);
-    btn.querySelector(".thumb-hint").textContent = pCount >= 2 ? (post.type === "photo" ? `포토 ${pCount}장` : `사진 ${pCount}장`) : "";
-    if (pCount < 2) btn.querySelector(".thumb-hint").style.display = "none";
     btn.querySelector(".card-title").textContent = post.title;
     btn.querySelector(".team-tag").textContent = shortTeam(post.team);
     const badgeWrap = btn.querySelector(".meta-badges");
