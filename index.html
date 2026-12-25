@@ -621,8 +621,12 @@ function renderIssueSelectors() {
     monthSelect.appendChild(opt);
   });
 }
+function splitTeams(raw) {
+  return String(raw || "").split(",").map(s => s.trim()).filter(Boolean);
+}
 function renderTeamSelect() {
-  const existing = currentPosts().map(p => p.team).filter(Boolean);
+  const existing = [];
+  currentPosts().forEach(p => splitTeams(p.team).forEach(t => existing.push(t)));
   const extraMain = Array.from(new Set(existing))
     .filter(t => !OFFICIAL_TEAMS.includes(t))
     .sort((a, b) => a.localeCompare(b, "ko"));
@@ -643,8 +647,10 @@ function renderTeamSelect() {
   });
 }
 function teamGroupRank(team) {
-  if (team === "부설 주간보호센터") return 1;
-  if (team === "부설 CCI 마실 장애인주간보호센터") return 2;
+  const parts = splitTeams(team);
+  if (!parts.length) return 0;
+  if (parts.every(t => t === "부설 CCI 마실 장애인주간보호센터")) return 2;
+  if (parts.every(t => t === "부설 주간보호센터" || t === "부설 CCI 마실 장애인주간보호센터")) return 1;
   return 0;
 }
 function parseDateKey(d) {
@@ -654,7 +660,7 @@ function filteredPosts() {
   const kw = query.trim().toLowerCase();
   return currentPosts()
     .filter(p => {
-      if (selectedTeam !== "전체" && p.team !== selectedTeam) return false;
+      if (selectedTeam !== "전체" && !splitTeams(p.team).includes(selectedTeam)) return false;
       if (!kw) return true;
       return p.title.toLowerCase().includes(kw) || p.team.toLowerCase().includes(kw);
     })
