@@ -742,8 +742,8 @@ function renderPosts() {
     }
     const pCount = (post.photos && post.photos.length) ? post.photos.length : 0;
     btn.querySelector(".thumb-label").textContent = shortTeam(post.team);
-    btn.querySelector(".thumb-hint").textContent = pCount ? (post.type === "photo" ? `포토 ${pCount}장` : `사진 ${pCount}장`) : "";
-    if (!pCount) btn.querySelector(".thumb-hint").style.display = "none";
+    btn.querySelector(".thumb-hint").textContent = pCount >= 2 ? (post.type === "photo" ? `포토 ${pCount}장` : `사진 ${pCount}장`) : "";
+    if (pCount < 2) btn.querySelector(".thumb-hint").style.display = "none";
     btn.querySelector(".card-title").textContent = post.title;
     btn.querySelector(".team-tag").textContent = shortTeam(post.team);
     const badgeWrap = btn.querySelector(".meta-badges");
