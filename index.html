@@ -290,16 +290,17 @@
     max-width: 560px;
     max-height: 88vh;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 18px;
     padding: 20px 18px 20px;
-    display: grid;
-    gap: 12px;
+    display: block;
   }
+  .modal > * { margin-bottom: 14px; }
+  .modal > *:last-child { margin-bottom: 0; }
   .modal-thumb {
     width: 100%;
-    aspect-ratio: 16 / 9;
     border-radius: 12px;
     background: linear-gradient(135deg, #1e3a5f 0%, #3a5f8f 100%);
     display: flex;
@@ -310,26 +311,33 @@
     font-weight: 600;
     overflow: hidden;
     cursor: pointer;
+    min-height: 160px;
   }
-  .modal-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .modal h3 { margin: 0; font-size: 20px; line-height: 1.4; }
-  .modal-meta { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-muted); }
+  .modal-thumb img { display: block; width: 100%; height: auto; }
+  .modal h3 { margin: 0 0 14px; font-size: 20px; line-height: 1.4; }
+  .modal-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--ink-muted); }
   .video-wrap {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    position: relative;
+    padding-top: 56.25%;
+    height: 0;
     border-radius: 12px;
     overflow: hidden;
     background: #000;
   }
   .video-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     border: 0;
   }
-  .modal-body-text { margin: 0; font-size: 15.5px; line-height: 1.66; color: var(--ink); white-space: pre-line; }
-  .gallery-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); }
-  .gallery-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  .gallery-item { border: 0; padding: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; width: 100%; }
+  .modal-body-text { margin: 0 0 14px; font-size: 15.5px; line-height: 1.66; color: var(--ink); white-space: pre-line; }
+  .gallery-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); margin-bottom: 8px; }
+  .gallery-grid { display: block; }
+  .gallery-item { display: block; border: 0; padding: 0; margin-bottom: 12px; background: transparent; text-align: left; cursor: pointer; font-family: inherit; width: 100%; }
+  .gallery-item:last-child { margin-bottom: 0; }
   .gallery-box {
     width: 100%;
     border-radius: 12px;
