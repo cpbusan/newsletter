@@ -328,28 +328,26 @@
   }
   .modal-body-text { margin: 0; font-size: 15.5px; line-height: 1.66; color: var(--ink); white-space: pre-line; }
   .gallery-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); }
-  .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .gallery-item { border: 0; padding: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; }
+  .gallery-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .gallery-item { border: 0; padding: 0; background: transparent; text-align: left; cursor: pointer; font-family: inherit; width: 100%; }
   .gallery-box {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 10px;
+    border-radius: 12px;
     background: linear-gradient(135deg, #1e3a5f 0%, #365d8c 100%);
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding: 8px 9px;
+    align-items: center;
+    justify-content: center;
     color: rgba(255,255,255,0.92);
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 600;
     overflow: hidden;
     position: relative;
   }
-  .gallery-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .gallery-box img { display: block; width: 100%; height: auto; }
   .gallery-box.g1 { background: linear-gradient(135deg, #193152 0%, #355883 100%); }
   .gallery-box.g2 { background: linear-gradient(135deg, #214069 0%, #446a98 100%); }
   .gallery-box.g3 { background: linear-gradient(135deg, #264873 0%, #4b74a5 100%); }
-  .gallery-cap { margin-top: 5px; font-size: 12px; color: var(--ink-muted); line-height: 1.35; }
+  .gallery-cap { margin-top: 6px; font-size: 13px; color: var(--ink-muted); line-height: 1.4; }
   .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
   .btn {
     min-height: 44px;
@@ -481,13 +479,6 @@
 <div id="modalBg" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <div id="modalThumb" class="modal-thumb"></div>
-    <div class="modal-meta">
-      <span id="modalTeam" class="team-tag"></span>
-      <span id="modalDate"></span>
-    </div>
-    <h3 id="modalTitle"></h3>
-    <p id="modalBody" class="modal-body-text"></p>
-    <div id="videoWrap" class="video-wrap" style="display:none;"></div>
     <div id="galleryWrap">
       <div class="gallery-head">
         <span id="galleryTitle">첨부 사진</span>
@@ -495,6 +486,13 @@
       </div>
       <div id="galleryGrid" class="gallery-grid"></div>
     </div>
+    <div class="modal-meta">
+      <span id="modalTeam" class="team-tag"></span>
+      <span id="modalDate"></span>
+    </div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalBody" class="modal-body-text"></p>
+    <div id="videoWrap" class="video-wrap" style="display:none;"></div>
     <div class="modal-actions">
       <a id="openOrig" class="btn primary" href="https://busancp.oopy.io/" target="_blank" rel="noopener">기존 페이지 열기</a>
       <button id="closeModal" class="btn" type="button">닫기</button>
@@ -721,13 +719,18 @@ function openModal(post) {
   const photos = (post.photos && post.photos.length) ? post.photos : [];
   const mt = document.getElementById("modalThumb");
   mt.innerHTML = "";
-  if (post.image) {
+  if (photos.length) {
+    mt.style.display = "none";
+    mt.onclick = null;
+  } else if (post.image) {
+    mt.style.display = "flex";
     const img = document.createElement("img");
     img.src = post.image;
     img.alt = post.title;
     mt.appendChild(img);
-    mt.onclick = () => openLightbox(photos.length ? photos : [{ src: post.image, label: post.title, caption: "" }], 0);
+    mt.onclick = () => openLightbox([{ src: post.image, label: post.title, caption: "" }], 0);
   } else {
+    mt.style.display = "flex";
     mt.textContent = shortTeam(post.team);
     mt.onclick = null;
   }
