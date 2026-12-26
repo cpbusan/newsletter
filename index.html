@@ -891,7 +891,11 @@ function openModal(post) {
   if (post.url) {
     orig.style.display = "inline-flex";
     orig.href = post.url;
-    orig.textContent = post.linkLabel || "원문 열기";
+    orig.textContent = post.linkLabel || (post.youtubeId && post.url.includes(post.youtubeId) ? "유튜브에서 영상 보기" : "원문 열기");
+  } else if (post.youtubeId) {
+    orig.style.display = "inline-flex";
+    orig.href = `https://youtu.be/${encodeURIComponent(post.youtubeId)}`;
+    orig.textContent = post.linkLabel || "유튜브에서 영상 보기";
   } else {
     orig.style.display = "none";
   }
